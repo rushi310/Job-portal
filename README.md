@@ -108,6 +108,7 @@ downloads a MongoDB program of about 500 MB.
 | `npm run dev:watch` | Same, restarting when a file changes (Node 18.11+) |
 | `npm start` | Start the API as on the server (production) |
 | `npm run seed` | Import the demo data — only adds what is missing, never overwrites or deletes |
+| `npm run sync-demo-users` | Copy edited names from `data/users.json` onto existing demo accounts; with `SEED_ADMIN_PASSWORD` set, also give `admin@freshhire.com` that password |
 | `npm test` | Run the API tests against a private in-memory database |
 
 ## Demo accounts
@@ -118,7 +119,7 @@ Created by `npm run seed` (and by `npm run dev:memory`):
 |---|---|---|
 | Student | student@freshhire.com | Student@123 |
 | Recruiter | recruiter@freshhire.com | Recruiter@123 |
-| Admin | admin@freshhire.com | Admin@123 — **local only** |
+| Admin | admin@freshhire.com | Rishita@890# — also set on the project's Atlas database (2026-12-03); the login page's **Use** shortcut for it appears only on `localhost` |
 
 The seed data also contains four more students and four more recruiters (one pending, one blocked);
 their password is `Password@123`.

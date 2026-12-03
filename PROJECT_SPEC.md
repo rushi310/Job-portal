@@ -277,7 +277,7 @@ Only `token` matters to the server; the other fields are hints for the interface
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | admin@freshhire.com | Admin@123 — local databases only; a deployed database gets a private admin password when it is seeded (DEPLOYMENT.md §2) |
+| Admin | admin@freshhire.com | Rishita@890# — the seed gives it to local databases; the project's Atlas database was set to the same password by the user's decision (2026-12-03). A new remote database still needs SEED_ADMIN_PASSWORD when it is seeded (DEPLOYMENT.md §2) |
 | Student | student@freshhire.com | Student@123 |
 | Recruiter | recruiter@freshhire.com | Recruiter@123 |
 

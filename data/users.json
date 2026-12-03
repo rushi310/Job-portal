@@ -2,9 +2,9 @@
   {
     "id": "usr_admin01",
     "role": "admin",
-    "name": "FreshHire Admin",
+    "name": "Rishita Kadam",
     "email": "admin@freshhire.com",
-    "password": "Admin@123",
+    "password": "Rishita@890#",
     "phone": "9000000001",
     "status": "active",
     "createdAt": "2026-08-01T09:00:00.000Z",
@@ -142,7 +142,7 @@
   {
     "id": "usr_rec01",
     "role": "recruiter",
-    "name": "Karan Shah",
+    "name": "Aarti Karbhari",
     "email": "recruiter@freshhire.com",
     "password": "Recruiter@123",
     "phone": "9811122233",

@@ -15,6 +15,8 @@
     "dev:memory": "node src/scripts/dev-memory.js",
     "seed": "node src/scripts/seed.js",
     "seed:prod": "node src/scripts/seed.js --production",
+    "sync-demo-users": "node src/scripts/sync-demo-users.js",
+    "sync-demo-users:prod": "node src/scripts/sync-demo-users.js --production",
     "test": "node --test"
   },
   "dependencies": {

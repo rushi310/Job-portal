@@ -31,7 +31,7 @@ A 10–12 minute live demo using only implemented features and the seed data.
 | 10 | Profile | **Profile & Resume**: tabs, completeness "Still to add", Resume tab (upload or **Print resume**) |
 | 11 | Notification | Bell count → **Notifications** → **Mark as read** |
 | 12 | Log out | Account menu → **Log out** |
-| 13 | Log in as **recruiter** | **Use** next to *Recruiter* (Karan Shah, TechNova Pvt Ltd). The job from step 8 belongs to another company (BrightPath), so it does not appear here — a good moment to mention ownership. The demo continues with TechNova's own applicants. |
+| 13 | Log in as **recruiter** | **Use** next to *Recruiter* (Aarti Karbhari, TechNova Pvt Ltd). The job from step 8 belongs to another company (BrightPath), so it does not appear here — a good moment to mention ownership. The demo continues with TechNova's own applicants. |
 | 14 | Recruiter dashboard | Stats, recent applicants, **Applicants per job** chart, **Application funnel** |
 | 15 | Job management | **My Jobs**: status filter, *Pending* job with "Waiting for admin approval", **Edit**, **Close** (show the confirmation, cancel). Optionally **Post a Job** → **Preview job**. |
 | 16 | Applicants | **Applicants** for *Junior Frontend Developer* → **View profile** (details, history, resume) |

@@ -27,7 +27,7 @@ import { watchServerStatus } from '../../components/server-status.js';
 const DEMO_ACCOUNTS = [
   { role: ROLES.STUDENT, email: 'student@freshhire.com', password: 'Student@123' },
   { role: ROLES.RECRUITER, email: 'recruiter@freshhire.com', password: 'Recruiter@123' },
-  ...(IS_LOCAL ? [{ role: ROLES.ADMIN, email: 'admin@freshhire.com', password: 'Admin@123' }] : []),
+  ...(IS_LOCAL ? [{ role: ROLES.ADMIN, email: 'admin@freshhire.com', password: 'Rishita@890#' }] : []),
 ];
 
 const formEl = document.querySelector('[data-login-form]');

@@ -159,4 +159,33 @@ async function seedDatabase(options = {}, data = loadSeedData()) {
   return summary;
 }
 
-module.exports = { seedDatabase, loadSeedData };
+/**
+ * Copy the names in data/users.json onto demo accounts that already exist (matched by their
+ * original id). Used after editing a demo name, because seedDatabase() never changes existing
+ * records. Only `name` is touched — passwords, profiles and statuses stay as they are.
+ * @param {object} [data] seed records from loadSeedData() (read now when not given)
+ * @returns {Promise<number>} how many accounts got a new name
+ */
+async function syncDemoUserNames(data = loadSeedData()) {
+  let renamed = 0;
+  for (const { id, name } of data.users) {
+    const result = await User.updateOne({ legacyId: id, name: { $ne: name } }, { $set: { name } });
+    renamed += result.modifiedCount;
+  }
+  return renamed;
+}
+
+/**
+ * Give an existing admin account a new password (hashed here, never stored as text). Bumping
+ * tokenVersion ends the admin's existing logins, like any password change should.
+ * @returns {Promise<boolean>} false when no admin has this email
+ */
+async function resetAdminPassword(email, password) {
+  const result = await User.updateOne(
+    { email: normalizeEmail(email), role: ROLES.ADMIN },
+    { $set: { passwordHash: await hashPassword(password) }, $inc: { tokenVersion: 1 } },
+  );
+  return result.matchedCount > 0;
+}
+
+module.exports = { seedDatabase, loadSeedData, syncDemoUserNames, resetAdminPassword };

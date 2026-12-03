@@ -7,6 +7,7 @@
     "dev": "npm --prefix server run dev",
     "dev:memory": "npm --prefix server run dev:memory",
     "seed": "npm --prefix server run seed",
+    "sync-demo-users": "npm --prefix server run sync-demo-users",
     "test": "npm --prefix server test"
   },
   "dependencies": {

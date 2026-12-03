@@ -19,7 +19,7 @@ const Job = require('../src/models/job');
 const Application = require('../src/models/application');
 const SavedJob = require('../src/models/saved-job');
 const Notification = require('../src/models/notification');
-const { seedDatabase } = require('../src/services/seed-service');
+const { seedDatabase, syncDemoUserNames, resetAdminPassword } = require('../src/services/seed-service');
 const { groupByPeriod, toPercent, getStatusFunnel } = require('../src/services/analytics-service');
 const { loadConfig } = require('../src/config/env');
 
@@ -264,6 +264,24 @@ describe('platform API', () => {
       const after = await User.findOne({ legacyId: demoStudent.id }).select('+passwordHash');
       assert.equal(after.name, 'Renamed By User');
       assert.equal(after.passwordHash, hashBefore);
+    });
+
+    it('syncs edited demo names onto existing accounts and can reset the admin password', async () => {
+      const users = readSeed('users');
+      const demoStudent = users.find((user) => user.email === 'student@freshhire.com');
+      await User.updateOne({ legacyId: demoStudent.id }, { name: 'Old Name' });
+      const hashBefore = (await User.findOne({ legacyId: demoStudent.id }).select('+passwordHash')).passwordHash;
+
+      assert.equal(await syncDemoUserNames(), 1, 'only the changed account is renamed');
+      const synced = await User.findOne({ legacyId: demoStudent.id }).select('+passwordHash');
+      assert.equal(synced.name, demoStudent.name);
+      assert.equal(synced.passwordHash, hashBefore, 'the password is untouched');
+      assert.equal(await syncDemoUserNames(), 0, 'repeatable');
+
+      assert.equal(await resetAdminPassword('admin@freshhire.com', 'New-Admin-Passw0rd'), true);
+      assert.equal((await login(api, 'admin@freshhire.com', 'New-Admin-Passw0rd')).user.role, 'admin');
+      assert.equal(await resetAdminPassword(demoStudent.email, 'New-Admin-Passw0rd'), false, 'never changes a non-admin');
+      assert.equal(await resetAdminPassword('nobody@example.com', 'New-Admin-Passw0rd'), false);
     });
 
     it('reset is admin-only, keeps admin accounts and restores the demo data', async () => {

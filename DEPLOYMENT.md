@@ -182,6 +182,7 @@ Not covered by the project's tests; tick these off on the real address.
 | `/api/...` returns `Cannot find module 'express'` | Dependencies were not installed from the root: keep the root `package.json` / `package-lock.json` and the default install command. |
 | Pages load without styles | A file is missing from the deployment: check that `assets/` and `pages/` are committed. |
 | Demo logins fail | The seed was run against another database name than the one in Vercel's `MONGODB_URI` (`/freshhire`), or not at all (step 2). |
+| Admin login refused | On a newly seeded remote database the admin has the `SEED_ADMIN_PASSWORD` chosen at seed time, not the one in `data/users.json`. Forgotten? `SEED_ADMIN_PASSWORD='new-password' npm run sync-demo-users` (from `server/`) sets a new one. |
 | A request body is rejected oddly (e.g. a 500 for malformed JSON) | `NODEJS_HELPERS=0` is not set (step 4.3). |
 | Admin "Reset demo data" is greyed out | Intended: `ALLOW_DEMO_RESET` is not `true`. |
 | Preview deployment asks for a Vercel login | Vercel's *Deployment Protection* for previews; the production address is public. |
