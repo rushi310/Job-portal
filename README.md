@@ -119,7 +119,7 @@ Created by `npm run seed` (and by `npm run dev:memory`):
 |---|---|---|
 | Student | student@freshhire.com | Student@123 |
 | Recruiter | recruiter@freshhire.com | Recruiter@123 |
-| Admin | admin@freshhire.com | Rishita@890# — also set on the project's Atlas database (2026-12-03); the login page's **Use** shortcut for it appears only on `localhost` |
+| Admin | admin@freshhire.com | Rishita@1507# — also set on the project's Atlas database (2026-12-03); the login page's **Use** shortcut for it appears only on `localhost` |
 
 The seed data also contains four more students and four more recruiters (one pending, one blocked);
 their password is `Password@123`.

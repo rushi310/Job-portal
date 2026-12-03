@@ -14,7 +14,7 @@ Demo accounts (the login page's **Use** buttons fill them in):
 |---|---|---|
 | Student | student@freshhire.com | Student@123 |
 | Recruiter | recruiter@freshhire.com | Recruiter@123 |
-| Admin | admin@freshhire.com | Rishita@890# |
+| Admin | admin@freshhire.com | Rishita@1507# |
 
 ---
 

@@ -59,7 +59,7 @@ whenever the free server restarts or sleeps.
 
 **Public demo accounts.** The demo student and recruiter passwords are published in the README, so
 on a deployed site anyone can log in as them, read their data and change it. The admin password
-(`Rishita@890#`, chosen by the user on 2026-12-03 and also set on the project's Atlas database) is
+(`Rishita@1507#`, chosen by the user on 2026-12-03 and also set on the project's Atlas database) is
 written in the README and `data/users.json` too, so anyone who can read the repository can log in as
 admin on the live site and block or delete accounts. To close this, give the live admin a password
 that appears nowhere in the repository (`SEED_ADMIN_PASSWORD=… npm run sync-demo-users`).
